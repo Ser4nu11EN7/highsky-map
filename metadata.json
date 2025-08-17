@@ -1,0 +1,5 @@
+{
+  "name": "Tower Site Planner",
+  "description": "An interactive map application for planning and visualizing communication tower sites, filtering existing points, and drawing fields of view for new potential sites.",
+  "requestFramePermissions": []
+}
