@@ -188,18 +188,39 @@ export const PointInfoPanel: React.FC<PointInfoPanelProps> = ({ point, onClose, 
         </div>
       </div>
 
-      <div className="aspect-video bg-slate-800 text-white flex items-center justify-center relative group flex-shrink-0">
-        <img 
-          src={`https://picsum.photos/seed/${point.id}/400/225`} 
-          alt="Video preview"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/30"></div>
-        <p className="absolute text-lg font-semibold">视频预览</p>
-         <button className="absolute top-2 right-2 p-2 bg-black/40 rounded-md text-white opacity-0 group-hover:opacity-100 transition-opacity">
-            <MaximizeIcon className="w-5 h-5"/>
-         </button>
-      </div>
+      {point.type === 'existing' && (
+        <div className="p-4 bg-slate-50/50 border-y border-slate-200 flex-shrink-0">
+          <div className="grid grid-cols-2 gap-4">
+            {/* Panoramic Preview */}
+            <div className="aspect-video bg-slate-800 text-white flex items-center justify-center relative group rounded-md overflow-hidden">
+              <img
+                src={`https://picsum.photos/seed/${point.id}-pano/400/225`}
+                alt="全景预览"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/30"></div>
+              <p className="absolute text-base font-semibold">全景预览</p>
+              <button className="absolute top-2 right-2 p-1.5 bg-black/40 rounded-md text-white opacity-0 group-hover:opacity-100 transition-opacity" title="放大预览">
+                <MaximizeIcon className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Detail Preview */}
+            <div className="aspect-video bg-slate-800 text-white flex items-center justify-center relative group rounded-md overflow-hidden">
+              <img
+                src={`https://picsum.photos/seed/${point.id}-detail/400/225`}
+                alt="细节预览"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/30"></div>
+              <p className="absolute text-base font-semibold">细节预览</p>
+              <button className="absolute top-2 right-2 p-1.5 bg-black/40 rounded-md text-white opacity-0 group-hover:opacity-100 transition-opacity" title="放大预览">
+                <MaximizeIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="flex-grow p-4 overflow-y-auto">
         <dl>
